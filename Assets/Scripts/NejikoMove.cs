@@ -24,10 +24,9 @@ public class NejikoMove : MonoBehaviour
     private bool _isMoveKyeInput = false;
     private float _initialHeight = 0;
 
-    public void State()
-    {
-        _initialHeight = transform.position.y;
-    }
+    private float _hitTimer = 0f;
+
+    [SerializeField] private NejikoDate _nejikoDate;
     private void Update()
     {
         #region 11/5
@@ -47,65 +46,81 @@ public class NejikoMove : MonoBehaviour
         //time.deltaTimeを使うとスペックに関係なく移動量を一定に出来る
         #endregion
         //ねじ子の位置を移動させる
-        transform.Translate(0, 0, movePower);
-
-        //ねじ子のアニメーションの遷移
-        if(movePower > 0)
+        Debug.Log(_nejikoDate.GetIsNejikoHit());
+        if (_nejikoDate.GetIsNejikoHit())
         {
-            GetComponent<Animator>().SetBool("run",true);
+            // 1フレームごとに経過時間を足していく
+            _hitTimer += Time.deltaTime;
+
+            // 3秒経過したら硬直を解除する
+            if (_hitTimer >= 3.0f)
+            {
+                _nejikoDate.EndIsNejikoHit();
+                _hitTimer = 0f; // 次回のためにタイマーをリセット
+            }
         }
         else
         {
-            GetComponent<Animator>().SetBool("run",false);
-        }
-        #endregion
-        #region 11/12
-        if(_playerInput.InputMove.x == 0)
-        {
-            _isMoveKyeInput = false;
-        }
-        if(_playerInput.InputMove.x > 0 && !_isMoveKyeInput && transform.position.x < 1.5f)//inputMove.xが正の値　=　右キーの入力
-        {
-            transform.Translate(_axisMovePower,0,0);
-            _isMoveKyeInput = true;
-            Debug.Log($"右に移動:{_isMoveKyeInput}");
-        }
-        else if(_playerInput.InputMove.x < 0 && !_isMoveKyeInput && transform.position.x > -1.5f)//inputMove.xが不の値　=　左キーの入力
-        {
-            transform.Translate(-1*_axisMovePower,0,0);
-            _isMoveKyeInput = true;
-            Debug.Log($"左に移動:{_isMoveKyeInput}");
-        }
-        #endregion
-        //ジャンプ
-        if (_playerInput.IsJumpTrogger && !_isFlayFlag || _isJunpFlag)
-        {
-            //transform.Translate(0,_junpPower,0);
-            if(transform.position.y <= _junpHeight)
+            // 当たっていない時だけ移動する
+            transform.Translate(0, 0, movePower);
+
+            //ねじ子のアニメーションの遷移
+            if (movePower > 0)
             {
-                transform.position += Vector3.up / _junpPower * _Timer;
-                _isJunpFlag = true;
+                GetComponent<Animator>().SetBool("run", true);
+            }
+            else
+            {
+                GetComponent<Animator>().SetBool("run", false);
+            }
+            #endregion
+            #region 11/12
+            if (_playerInput.InputMove.x == 0)
+            {
+                _isMoveKyeInput = false;
+            }
+            if (_playerInput.InputMove.x > 0 && !_isMoveKyeInput && transform.position.x < 1.5f)//inputMove.xが正の値　=　右キーの入力
+            {
+                transform.Translate(_axisMovePower, 0, 0);
+                _isMoveKyeInput = true;
+                Debug.Log($"右に移動:{_isMoveKyeInput}");
+            }
+            else if (_playerInput.InputMove.x < 0 && !_isMoveKyeInput && transform.position.x > -1.5f)//inputMove.xが不の値　=　左キーの入力
+            {
+                transform.Translate(-1 * _axisMovePower, 0, 0);
+                _isMoveKyeInput = true;
+                Debug.Log($"左に移動:{_isMoveKyeInput}");
+            }
+            #endregion
+            //ジャンプ
+            if (_playerInput.IsJumpTrogger && !_isFlayFlag || _isJunpFlag)
+            {
+                //transform.Translate(0,_junpPower,0);
+                if (transform.position.y <= _junpHeight)
+                {
+                    transform.position += Vector3.up / _junpPower * _Timer;
+                    _isJunpFlag = true;
+                    _Timer += Time.deltaTime;
+                    return;
+                }
+                _isJunpFlag = false;
+                Debug.Log($"ジャンプ:{_junpPower}");
+                _isFlayFlag = true;
+                _Timer = 0;
+            }
+            else if (_isFlayFlag)
+            {
+                if (transform.position.y <= _initialHeight)
+                {
+                    this.transform.position = new Vector3(transform.position.x, _initialHeight, transform.position.z);
+                    _isFlayFlag = false;
+                    return;
+                }
+                //transform.Translate(0,-Time.deltaTime * _gravity,0);
+                transform.position -= Vector3.up / _fallSpeed * _Timer;
                 _Timer += Time.deltaTime;
-                return;
             }
-            _isJunpFlag = false;
-            Debug.Log($"ジャンプ:{_junpPower}");
-            _isFlayFlag = true;
-            _Timer = 0;
-        }
-        else if(_isFlayFlag)
-        {
-            if(transform.position.y <= _initialHeight)
-            {
-                this.transform.position = new Vector3(transform.position.x, _initialHeight, transform.position.z);
-                _isFlayFlag = false;
-                return;
-            }
-            //transform.Translate(0,-Time.deltaTime * _gravity,0);
-            transform.position -= Vector3.up / _fallSpeed * _Timer;
-            _Timer += Time.deltaTime;
-        }
 
-
+        }
     }
 }
