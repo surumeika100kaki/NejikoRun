@@ -2871,6 +2871,9 @@ PrefabInstance:
       addedObject: {fileID: 2082696627}
     - targetCorrespondingSourceObject: {fileID: 7205719038485501694, guid: a780da896ca904035b33f90d86b0ba4d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 2082696631}
+    - targetCorrespondingSourceObject: {fileID: 7205719038485501694, guid: a780da896ca904035b33f90d86b0ba4d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 2082696625}
     - targetCorrespondingSourceObject: {fileID: 7205719038485501694, guid: a780da896ca904035b33f90d86b0ba4d, type: 3}
       insertIndex: -1
@@ -4762,14 +4765,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76e972ab2f54d214c8187d44c94c27eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NejikoMove
-  moveSpeed: 6
-  _junpPower: 5
-  _junpHeight: 2.5
-  _fallSpeed: 25
   _playerInput: {fileID: 642044474}
   _axisMovePower: 1
-  _isFlayFlag: 0
-  _isJunpFlag: 0
   _nejikoDate: {fileID: 2082696627}
 --- !u!136 &2082696625
 CapsuleCollider:
@@ -4806,12 +4803,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 210ddd58017e97b449a12bf7b445b69b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NejikoDate
-  _nejikoMoveSpeed: 1
+  _nejikoMoveSpeed: 5
   _nejikoJunpSpeed: 5
-  _nejikoJunpHeight: 2.5
+  _nejikoJunpHeight: 1.5
   _nejikoFallSpeed: 25
   _nejikoLife: 3
-  _isNejikoHit: 0
+  _isNejikoMove: 1
 --- !u!54 &2082696628
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4853,6 +4850,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NejikoHitAction
   _nejikoDate: {fileID: 2082696627}
   _lifeView: {fileID: 1620661530}
+--- !u!114 &2082696631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2082696620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09db481bdd6d64db7a127e2ff0f8592d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NejikoAnimator
 --- !u!1001 &2087250523
 PrefabInstance:
   m_ObjectHideFlags: 0
